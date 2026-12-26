@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Past the Station: a concept for language apps</title>
+<style>
+:root{--bg:#dfeaf2;--app:#fff;--ink:#12263f;--mut:#566a82;--line:#cddae6;--go:#d9482b;--goi:#fff;--tint:#fdeae5;--ok:#17685a;--night:#12263f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;min-height:100dvh;display:grid;place-items:center}
+.app{width:100%;max-width:420px;min-height:100dvh;background:var(--app);display:flex;flex-direction:column;padding:20px 20px 14px}
+@media(min-width:560px){.app{min-height:780px;border-radius:32px;margin:24px 0 }}
+.app.night{background:var(--night);color:#fff}
+main{flex:1;display:flex;flex-direction:column}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:26px}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+h1{font-size:27px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 10px}.mut{color:var(--mut)}
+.say{margin:24px 0;padding:22px 18px;border:2px solid var(--line);border-radius:18px}
+.jp{font-size:29px;line-height:1.35;margin:0}
+.push{margin-top:auto;display:grid;gap:10px;padding-top:20px}
+button{font:inherit;min-height:52px;border-radius:14px;border:2px solid var(--line);background:none;color:inherit;padding:10px 16px;cursor:pointer;text-align:left}
+button.c{text-align:center}
+button.go{background:var(--go);border-color:var(--go);color:var(--goi);font-weight:650;text-align:center}
+button.plain{border-color:transparent;text-align:center;color:var(--mut)}
+button.right{border-color:var(--ok);color:var(--ok);font-weight:650}button.wrong{opacity:.45}
+:focus-visible{outline:3px solid #3a78c2;outline-offset:2px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.fb{min-height:26px}.fb.ok{color:var(--ok);font-weight:600}
+.slot{display:inline-block;min-width:2.4em;border-bottom:3px solid var(--go);color:var(--go);text-align:center}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.words button[aria-pressed=true]{border-color:var(--go);background:var(--tint)}
+.chat{margin-top:36px;display:grid;gap:10px}.chat p{background:#fff;color:#12263f;border-radius:18px 18px 18px 4px;padding:12px 16px;margin:0;justify-self:start;max-width:88%}
+.time{height:8px;border-radius:4px;background:#ffffff33;margin-top:26px;overflow:hidden}.time i{display:block;height:100%;background:#fff;width:100%}
+.mine{list-style:none;padding:0;margin:20px 0}.mine li{border-top:1px solid var(--line);padding:12px 0;font-size:20px}.mine small{display:block;font-size:15px;color:var(--mut)}
+.night .fb,.night .mut{color:#d5deea}.night .fb.ok{color:#8fe3cf}.night button.plain{color:#d5deea}
+footer{font-size:13px;color:var(--mut);text-align:center;padding-top:14px}.night footer{color:#b8c6d8}
+</style></head>
+<body><div class="app" id="app"><main id="m" aria-live="polite"></main><footer>Unofficial concept by a Duolingo user. Not affiliated with or endorsed by Duolingo.</footer></div>
+<script>
+const W=[["充電器","jūdenki","charger",["充電器","じゅうでんき"]],["眼鏡","megane","glasses",["眼鏡","メガネ","めがね"]],["鍵","kagi","keys",["鍵","カギ","かぎ"]],["水筒","suitō","water bottle",["水筒","すいとう"]],["イヤホン","iyahon","earphones",["イヤホン"]],["友達","tomodachi","friend",["友達","友だち","ともだち"]]];
+const END=["はどこですか","わどこですか","はどこですか。","はどこ"];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=document.getElementById("m"),app=document.getElementById("app");
+let w,mine=[],raf;
+const show=(h,night)=>{cancelAnimationFrame(raf);app.className="app"+(night?" night":"");m.innerHTML=h;const t=m.querySelector("h1");t.tabIndex=-1;t.style.outline="none";t.focus({preventScroll:true});scrollTo(0,0)};
+const on=(s,f)=>{const e=m.querySelector(s);if(e)e.onclick=f};
+const clean=s=>s.replace(/[\s。、？?！!]/g,"");
+const line=x=>x[0]+"はどこですか",ro=x=>{const s=x[1]+" wa doko desu ka";return s[0].toUpperCase()+s.slice(1)},en=x=>"Where "+(x[2]==="keys"||x[2]==="glasses"||x[2]==="earphones"?"are":"is")+" my "+x[2]+"?";
+function listen(done,fail){const b=m.querySelector("#mic"),r=new SR();r.lang="ja-JP";let h="",err="";b.textContent="Listening. Tap to stop";b.onclick=()=>r.stop();
+  r.onresult=e=>{h=[...e.results].map(q=>q[0].transcript).join("")};r.onerror=e=>{err=e.error};
+  r.onend=()=>{h?done(clean(h),h):fail(err==="not-allowed"?"The microphone is blocked. Use the other button.":"I didn't catch that. Try again.")};
+  try{r.start()}catch(e){fail("The microphone didn't start. Try again.")}}
+function learn(){w=null;show(`<p class="mut">Today's lesson</p><h1>You learnt to ask this</h1><div class="say"><p class="jp" lang="ja">駅はどこですか</p><p class="mut">Eki wa doko desu ka</p><p style="margin:0">Where is the station?</p></div><p>Useful, if you're ever looking for a station.</p><div class="push"><button class="go" id="a">Last question</button></div>`);on("#a",pick)}
+function pick(){const left=W.filter(x=>!mine.includes(x));
+  show(`<p class="mut">Last question</p><h1>What are you really looking for?</h1><p class="jp" lang="ja" style="margin:18px 0"><span class="slot" id="s">&nbsp;</span>はどこですか</p><div class="words">${left.map(x=>`<button class="c" aria-pressed="false">${x[2]}</button>`).join("")}</div><div class="push"><button class="go" id="a" disabled>That's true</button></div>`);
+  m.querySelectorAll(".words button").forEach((b,k)=>b.onclick=()=>{w=left[k];m.querySelectorAll(".words button").forEach(q=>q.setAttribute("aria-pressed",q===b));m.querySelector("#s").textContent=w[0];m.querySelector("#a").disabled=false});
+  on("#a",sayIt)}
+function sayIt(){show(`<p class="mut">This one is yours</p><h1>Now say it</h1><div class="say"><p class="jp" lang="ja">${line(w)}</p><p class="mut" style="margin:0">${ro(w)}</p></div><p class="fb"></p><div class="push">${SR?'<button class="go" id="mic">Speak</button><button class="plain" id="b">Can\'t talk now, just save it</button>':'<button class="go" id="b">I said it</button>'}</div>`);
+  const next=()=>{mine.push(w);done()};on("#b",next);
+  if(SR){const f=m.querySelector(".fb"),b=m.querySelector("#mic"),arm=t=>{f.className="fb";f.textContent=t;b.textContent="Try again";b.onclick=go},go=()=>listen((h,raw)=>{if(w[3].some(k=>h.includes(k))){f.className="fb ok";f.textContent="That came through clearly.";setTimeout(next,900)}else arm(`I heard "${raw}".`)},arm);b.onclick=go}}
+const list=()=>`<ul class="mine">${mine.map(x=>`<li lang="ja">${line(x)}<small lang="en">${en(x)}</small></li>`).join("")}</ul>`;
+function done(){show(`<h1>Lesson done. You have ${mine.length} true ${mine.length===1?"sentence":"sentences"}.</h1><p class="mut">Read ${mine.length===1?"it":"them"} once more. You'll be asked when you don't expect it.</p>${list()}<div class="push"><button class="go" id="a">Jump to three days later</button></div>`);on("#a",asked)}
+function asked(){show(`<h1>Three days later</h1><div class="chat"><p>Wait, you have a 1,200 day streak?</p><p>Go on then. Say something!</p></div><div class="time" aria-hidden="true"><i id="t"></i></div><p class="fb" style="margin-top:14px">About ten seconds. No hints.</p><div class="push">${SR?'<button class="go" id="mic">Speak</button>':'<button class="go" id="own">I said something true</button><button class="c" id="st">I asked where the station is</button>'}<button class="plain" id="fz">I froze</button></div>`,true);
+  const t0=performance.now(),bar=m.querySelector("#t"),f=m.querySelector(".fb");const tick=n=>{const p=Math.max(0,1-(n-t0)/1e4);bar.style.width=p*100+"%";if(p>0)raf=requestAnimationFrame(tick);else if(f.textContent.startsWith("About"))f.textContent="They're still waiting. Take your time."};raf=requestAnimationFrame(tick);
+  on("#own",()=>end("own"));on("#st",()=>end("station"));on("#fz",()=>end("froze"));
+  if(SR){const b=m.querySelector("#mic"),arm=t=>{f.textContent=t;b.textContent="Try again";b.onclick=go;
+     if(!m.querySelector("#own")){b.insertAdjacentHTML("afterend",'<button class="c" id="own">I said something true</button><button class="c" id="st">I asked where the station is</button>');on("#own",()=>end("own"));on("#st",()=>end("station"))}},go=()=>listen((h,raw)=>{const x=W.find(q=>q[3].some(k=>h.includes(k)));
+     if(/駅|えき/.test(h))end("station");else if(x)end(mine.includes(x)?"own":"new",x);else arm(`I heard "${raw}". If that was true, it counts. Try again, or move on.`)},arm);b.onclick=go}}
+function end(k,x){const T={own:["You said something true.","No station in sight. That one was yours."],new:["You made a new one on the spot.",`You didn't practise "${x?en(x):""}". You built it from a pattern you knew. That's the real goal.`],station:["Ah. The station.","Correct Japanese. You're just not going to a station."],froze:["It happens to everyone.","Here's what you had ready. It'll come up again soon."]}[k];
+  const more=mine.length<W.length;show(`<h1>${T[0]}</h1><p>${T[1]}</p>${list()}<div class="push">${k==="froze"||k==="station"?'<button class="go" id="a">Ask me again</button>':""}${more?`<button class="${k==="froze"||k==="station"?"c":"go"}" id="b">Next day, new sentence</button>`:""}<button class="plain" id="c">Start over</button></div>`);
+  on("#a",asked);on("#b",pick);on("#c",()=>{mine=[];learn()})}
+learn();
+</script></body></html>
