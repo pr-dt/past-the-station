@@ -47,7 +47,7 @@ Learners with long streaks know many sentences but freeze when someone asks them
 | P0 | At most one a day, either making or recalling a sentence | Shown as a flow |
 | P0 | Can be skipped without losing the lesson or streak | Partly: you can save without speaking, or say you froze |
 | P0 | Works without a microphone | Yes |
-| P0 | Checks the sentence before saving it. If unsure, says so and doesn't mark it correct | No, uses six checked words |
+| P0 | Checks the sentence before saving it. If unsure, says so and doesn't mark it correct | No, uses checked words only |
 | P0 | Asks again later without hints | Yes, with a pretend three days |
 | P1 | Accepts the learner's own words | No |
 | P1 | Notices a new sentence and says so | Yes |

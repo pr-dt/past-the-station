@@ -1,68 +1,149 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Past the Station: a concept for language apps</title>
+<meta name="description" content="One true sentence a day, for when someone says: go on, say something!">
+<meta property="og:title" content="Past the Station"><meta property="og:description" content="One true sentence a day, for when someone says: go on, say something! An unofficial concept.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
-:root{--bg:#dfeaf2;--app:#fff;--ink:#12263f;--mut:#566a82;--line:#cddae6;--go:#d9482b;--goi:#fff;--tint:#fdeae5;--ok:#17685a;--night:#12263f}
+:root{color-scheme:light;--ink:#2a2150;--sky:#cdeaff;--sun:#ffe3a1;--rose:#ffd3cb;--lilac:#ddd6ff;--night:#251b4d;--coral:#d93f36;--marigold:#ffb92e;--ok:#0d6652}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;min-height:100dvh;display:grid;place-items:center}
-.app{width:100%;max-width:420px;min-height:100dvh;background:var(--app);display:flex;flex-direction:column;padding:20px 20px 14px}
-@media(min-width:560px){.app{min-height:780px;border-radius:32px;margin:24px 0 }}
-.app.night{background:var(--night);color:#fff}
+body{margin:0;background:var(--lilac);color:var(--ink);font:500 18px/1.45 "M PLUS Rounded 1c",ui-rounded,"Hiragino Maru Gothic ProN",system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center}
+.app{width:100%;max-width:430px;min-height:100dvh;display:flex;flex-direction:column;padding:18px 20px 12px;background:var(--sky);transition:background .45s;overflow:hidden;position:relative}
+@media(min-width:560px){.app{min-height:820px;border-radius:44px;margin:24px 0}}
+.app.pick{background:var(--sun)}.app.say{background:var(--rose)}.app.done{background:var(--lilac)}.app.win{background:var(--marigold)}.app.night{background:var(--night);color:#fff}
 main{flex:1;display:flex;flex-direction:column}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:26px}.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
-h1{font-size:27px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
-p{margin:0 0 10px}.mut{color:var(--mut)}
-.say{margin:24px 0;padding:22px 18px;border:2px solid var(--line);border-radius:18px}
-.jp{font-size:29px;line-height:1.35;margin:0}
-.push{margin-top:auto;display:grid;gap:10px;padding-top:20px}
-button{font:inherit;min-height:52px;border-radius:14px;border:2px solid var(--line);background:none;color:inherit;padding:10px 16px;cursor:pointer;text-align:left}
-button.c{text-align:center}
-button.go{background:var(--go);border-color:var(--go);color:var(--goi);font-weight:650;text-align:center}
-button.plain{border-color:transparent;text-align:center;color:var(--mut)}
-button.right{border-color:var(--ok);color:var(--ok);font-weight:650}button.wrong{opacity:.45}
-:focus-visible{outline:3px solid #3a78c2;outline-offset:2px}
-.opts{display:grid;gap:10px;margin-top:14px}
-.fb{min-height:26px}.fb.ok{color:var(--ok);font-weight:600}
-.slot{display:inline-block;min-width:2.4em;border-bottom:3px solid var(--go);color:var(--go);text-align:center}
-.words{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.words button[aria-pressed=true]{border-color:var(--go);background:var(--tint)}
-.chat{margin-top:36px;display:grid;gap:10px}.chat p{background:#fff;color:#12263f;border-radius:18px 18px 18px 4px;padding:12px 16px;margin:0;justify-self:start;max-width:88%}
-.time{height:8px;border-radius:4px;background:#ffffff33;margin-top:26px;overflow:hidden}.time i{display:block;height:100%;background:#fff;width:100%}
-.mine{list-style:none;padding:0;margin:20px 0}.mine li{border-top:1px solid var(--line);padding:12px 0;font-size:20px}.mine small{display:block;font-size:15px;color:var(--mut)}
-.night .fb,.night .mut{color:#d5deea}.night .fb.ok{color:#8fe3cf}.night button.plain{color:#d5deea}
-footer{font-size:13px;color:var(--mut);text-align:center;padding-top:14px}.night footer{color:#b8c6d8}
+h1{font-weight:800;font-size:31px;line-height:1.15;margin:0 0 8px;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0 0 10px}.mut{opacity:.86}
+.rail{position:relative;height:34px;margin:2px 14px 14px}
+.rail:before{content:"";position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:var(--ink)}
+.rail i{position:absolute;top:15px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.rail svg{position:absolute;top:0;width:46px;margin-left:-23px;transition:left .7s cubic-bezier(.3,1.3,.5,1)}
+.art{height:200px;display:grid;place-items:end center;margin:0 -20px 18px}.art svg{height:200px;max-width:100%}
+.board{background:var(--night);border-radius:20px;padding:16px 12px 14px;color:#fff;margin:6px 0 14px}
+.flaps{display:flex;gap:4px;justify-content:center;perspective:400px}
+.flaps span{flex:1 1 0;max-width:38px;aspect-ratio:.72;display:grid;place-items:center;border-radius:7px;background:linear-gradient(#43357c 49%,#1a1238 49% 51%,#3a2d6e 51%);font-weight:800;font-size:clamp(17px,5.4vw,25px)}
+.flaps span.w{color:var(--marigold)}
+.flaps.flip span.w{animation:flip .5s backwards;animation-delay:calc(var(--n)*70ms)}
+@keyframes flip{from{transform:rotateX(-90deg);opacity:.3}60%{transform:rotateX(18deg)}}
+.board p{text-align:center;margin:12px 0 0;font-size:16px}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.words button{min-height:104px;padding:10px 4px 8px;border-radius:22px;background:#fff;color:var(--ink);font-size:15px;line-height:1.15;display:grid;justify-items:center;align-content:center;gap:6px;border:4px solid transparent}
+.words svg{width:44px;height:44px}
+.words button[aria-pressed=true]{border-color:var(--ink);background:var(--marigold);transform:translateY(-3px) rotate(-2deg)}
+button{font:inherit;font-weight:800;min-height:54px;border-radius:27px;border:0;padding:10px 20px;cursor:pointer;background:#ffffffb3;color:var(--ink);transition:transform .15s,background .2s}
+button:active{transform:scale(.96)}button:disabled{opacity:.4;cursor:default}
+button.go{background:var(--ink);color:#fff}button.plain{background:none;min-height:46px}
+.night button.go,button#mic{background:var(--coral);color:#fff}.night button.c{background:#ffffff26;color:#fff}.night button.plain{color:#fff}
+.listening #mic{animation:pulse 1.1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #d93f3640}}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+h1:focus,h1:focus-visible{outline:none;box-shadow:none}
+.push{margin-top:auto;display:grid;gap:8px;padding-top:16px}
+.night .fb{font-size:17px}.fb{min-height:27px;text-align:center;font-weight:800;margin:0}.fb.ok{color:var(--ok)}
+.mine{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}
+.mine li{background:#fff;color:var(--ink);padding:12px 26px;font-weight:800;font-size:19px;-webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;border-radius:14px}
+.mine small{display:block;font-weight:500;font-size:15px}
+.chat{display:grid;gap:8px}.chat p{background:#fff;color:var(--ink);border-radius:24px 24px 24px 6px;padding:12px 18px;margin:0;justify-self:start;font-weight:800;animation:pop .45s backwards}
+.chat p+p{animation-delay:.7s;background:var(--marigold);font-size:22px}
+@keyframes pop{from{transform:scale(.6) translateY(16px);opacity:0}70%{transform:scale(1.05)}}
+.time{height:12px;border-radius:6px;background:#ffffff2e;margin:18px 0 10px;overflow:hidden}.time i{display:block;height:100%;background:var(--marigold);border-radius:6px}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{50%{transform:translateY(-6px) rotate(1.5deg)}}
+.come{animation:come 1.1s cubic-bezier(.2,.8,.3,1) backwards}@keyframes come{from{transform:translateX(-340px)}}
+.bits i{position:absolute;top:-20px;width:11px;height:18px;border-radius:3px;animation:fall 2.2s ease-in forwards}@keyframes fall{to{transform:translateY(900px) rotate(620deg)}}
+footer{font-size:13px;text-align:center;padding-top:12px;opacity:.86}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bits{display:none}}
+
+/* Lesson-app look: white, one task per screen */
+:root{--ink:#26352a;--v:#3f7d2c;--line:#dde6d8}
+body{background:#eef4e9}
+.app,.app.pick,.app.say,.app.done,.app.win,.app.night{background:#fff;color:var(--ink)}
+.app{padding:22px 20px 12px}
+@media(min-width:560px){.app{border-radius:28px;min-height:780px}}
+h1{font-size:26px;margin-bottom:6px}.mut{opacity:1;color:#566658}
+.bar{height:14px;border-radius:7px;background:var(--line);margin:0 0 24px;overflow:hidden}.bar i{display:block;height:100%;border-radius:7px;background:var(--v);animation:grow .6s ease-out}
+@keyframes grow{from{width:var(--from)}}
+.art{height:132px;margin:0 0 16px}.art svg{height:132px;border-radius:20px}.art svg[viewBox^="0 0 430"]{background:#d9efff}
+.board{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:22px 12px 18px;margin:8px 0 14px}
+.flaps{display:block;text-align:center;line-height:1.3}
+.flaps span,.flaps span.w{display:inline-block;background:none;aspect-ratio:auto;max-width:none;border-radius:0;font-size:clamp(23px,7.2vw,30px)}
+.flaps span.w{color:var(--v);border-bottom:4px solid var(--v)}
+.flaps.flip span.w{animation:drop .35s backwards;animation-delay:calc(var(--n)*50ms)}@keyframes drop{from{transform:translateY(14px);opacity:0}}
+.board p{color:#566658;margin-top:10px}
+.words{gap:12px;grid-template-columns:repeat(2,1fr)}
+.words button{min-height:108px;border:2px solid var(--line);border-radius:18px;font-size:17px}
+.words button:hover{background:#f7fbf4}
+.words button[aria-pressed=true]{border-color:var(--v);background:#ebf5e3;color:#2c5c1e;transform:none}
+button{border-radius:16px;min-height:56px;background:#fff;border:2px solid var(--line)}
+button.go,button#mic,.night button.go{background:var(--v);border-color:var(--v);color:#fff}button.go:hover{background:#336823}
+button.go:disabled{background:var(--line);border-color:var(--line);color:#667566;opacity:1}
+button.plain,.night button.plain{border-color:transparent;color:#566658}.night button.c{background:#fff;color:var(--ink)}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #3f7d2c33}}
+:focus-visible{outline:3px solid #2f8fd8;outline-offset:3px;box-shadow:none}
+.mine li{border:2px solid var(--line);border-radius:16px;padding:13px 18px;-webkit-mask:none;mask:none}.mine small{color:#566658}
+.chat p{border:2px solid var(--line);border-radius:18px 18px 18px 4px}.chat p+p{background:#ebf5e3;border-color:#bfdcae;color:var(--ink)}
+.time{background:var(--line)}.time i{background:var(--v)}
+.app.win .push{background:#e3f2d8;margin:auto -20px 0;padding:18px 20px}
+footer{color:#566658;opacity:1}
+
+.week{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0 0 18px;padding:0;font-size:14px;color:#566658}
+.week li{border-top:8px solid var(--line);border-radius:4px;padding-top:5px;text-align:center}.week .past{border-color:#a9cf97}.week .now{border-color:var(--v);color:var(--ink);font-weight:800}
+.opts{display:grid;gap:10px;margin-bottom:12px}.opts .yes,.opts .yes:disabled{border-color:var(--v);background:#ebf5e3;opacity:1}.opts .no{opacity:.45}
+.words button{min-height:92px}.board{padding:16px 10px 12px;margin:4px 0 12px}.board p{margin-top:8px;min-height:2.9em}.words+.fb{margin-top:8px}
+.mine{gap:8px}.mine li{padding:9px 16px;font-size:18px}
+button.plain:disabled{opacity:.5}
 </style></head>
 <body><div class="app" id="app"><main id="m" aria-live="polite"></main><footer>Unofficial concept by a Duolingo user. Not affiliated with or endorsed by Duolingo.</footer></div>
 <script>
-const W=[["充電器","jūdenki","charger",["充電器","じゅうでんき"]],["眼鏡","megane","glasses",["眼鏡","メガネ","めがね"]],["鍵","kagi","keys",["鍵","カギ","かぎ"]],["水筒","suitō","water bottle",["水筒","すいとう"]],["イヤホン","iyahon","earphones",["イヤホン"]],["友達","tomodachi","friend",["友達","友だち","ともだち"]]];
-const END=["はどこですか","わどこですか","はどこですか。","はどこ"];
+const K="#2a2150",ICON={charger:'<path d="M17 6v9M31 6v9" stroke-width="5"/><rect x="9" y="15" width="30" height="19" rx="8" fill="#ff7a6b"/><path d="M24 34v9"/>',glasses:'<circle cx="13" cy="27" r="8.5" fill="#bfe6ff"/><circle cx="35" cy="27" r="8.5" fill="#bfe6ff"/><path d="M21.5 25q2.5-3 5 0M5 24l4-10M43 24l-4-10"/>',keys:'<circle cx="16" cy="17" r="9.5" fill="#ffb92e"/><path d="M23 24l17 17M33 34l5-5M38 39l4-4"/>',"water bottle":'<rect x="18" y="5" width="12" height="7" rx="2" fill="#fff"/><path d="M17 12h14q4 5 4 11v16q0 4-4 4H17q-4 0-4-4V23q0-6 4-11z" fill="#8fd3ff"/><path d="M13 29h22"/>',earphones:'<path d="M9 29v-5a15 15 0 0 1 30 0v5"/><rect x="5" y="27" width="10" height="15" rx="5" fill="#b9a8ff"/><rect x="33" y="27" width="10" height="15" rx="5" fill="#b9a8ff"/>',friend:'<circle cx="24" cy="16" r="10" fill="#ffc9a3"/><path d="M7 43q2-15 17-15t17 15z" fill="#ff7a6b"/><path d="M20.5 18.500q3.5 3 7 0"/>'};
+const icon=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const TRAIN=`<svg viewBox="0 0 60 36" aria-hidden="true"><rect x="3" y="4" width="54" height="24" rx="10" fill="#d93f36" stroke="${K}" stroke-width="4"/><path d="M13 11h9v8h-9zM27 11h9v8h-9zM41 11h8v8h-8z" fill="#fff"/><circle cx="17" cy="30" r="4" fill="${K}"/><circle cx="43" cy="30" r="4" fill="${K}"/></svg>`;
+const rail=n=>`<div class="bar" role="img" aria-label="Step ${n+1} of 4"><i style="--from:${n*25}%;width:${(n+1)*25}%"></i></div>`;
+const flaps=(a,flip)=>`<div class="flaps${flip?" flip":""}" lang="ja" role="img" aria-label="${a}はどこですか">${[...a].map((c,i)=>`<span class="w" style="--n:${i}">${c}</span>`).join("")}${[..."はどこですか"].map(c=>`<span>${c}</span>`).join("")}</div>`;
+// The lost charger, in four moods
+const FACE={happy:'<circle cx="62" cy="74" r="6" fill="#2a2150"/><circle cx="98" cy="74" r="6" fill="#2a2150"/><path d="M66 88q14 14 28 0" />',
+ smug:'<path d="M54 72h16M90 72h16"/><circle cx="66" cy="77" r="5" fill="#2a2150" stroke="none"/><circle cx="102" cy="77" r="5" fill="#2a2150" stroke="none"/><path d="M70 93q14 4 22-6"/>',
+ froze:'<circle cx="62" cy="74" r="10" fill="#fff"/><circle cx="98" cy="74" r="10" fill="#fff"/><circle cx="62" cy="74" r="3" fill="#2a2150"/><circle cx="98" cy="74" r="3" fill="#2a2150"/><path d="M68 96q4-5 8 0t8 0 8 0"/>',
+ party:'<path d="M54 76q8-11 16 0M90 76q8-11 16 0"/><path d="M64 86h32q-3 16-16 16T64 86z" fill="#fff"/>'};
+const plug=(f,c="#ff7a6b")=>`<svg viewBox="0 0 160 180" aria-hidden="true"><g class="bob" fill="none" stroke="${K}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M80 126c0 30-50 14-46 34s60 14 92 8" stroke-width="8"/><path d="M60 38V14M100 38V14" stroke-width="11"/><rect x="30" y="38" width="100" height="88" rx="32" fill="${c}"/><circle cx="47" cy="90" r="6" fill="#ffd3cb" stroke="none"/><circle cx="113" cy="90" r="6" fill="#ffd3cb" stroke="none"/>${FACE[f]}</g></svg>`;
+const STATION=`<svg viewBox="0 0 430 200" aria-hidden="true"><circle cx="350" cy="52" r="30" fill="#ffb92e"/><path d="M40 60q14-22 34-8 20-14 30 8zM230 40q10-16 26-6 16-10 22 6z" fill="#fff"/><path d="M0 178h430v22H0z" fill="${K}"/><g class="come"><rect x="-60" y="82" width="330" height="86" rx="34" fill="#d93f36" stroke="${K}" stroke-width="6"/><path d="M-60 132h327v14H-60z" fill="#fff"/><g fill="#cdeaff" stroke="${K}" stroke-width="5"><rect x="22" y="98" width="44" height="28" rx="8"/><rect x="82" y="98" width="44" height="28" rx="8"/><rect x="142" y="98" width="44" height="28" rx="8"/><path d="M206 98h28q18 8 20 28h-48z"/></g><circle cx="50" cy="172" r="11" fill="${K}"/><circle cx="100" cy="172" r="11" fill="${K}"/><circle cx="190" cy="172" r="11" fill="${K}"/><circle cx="236" cy="172" r="11" fill="${K}"/></g><path d="M352 178v-72" stroke="${K}" stroke-width="8"/><rect x="314" y="78" width="78" height="52" rx="12" fill="#fff" stroke="${K}" stroke-width="6"/><text x="353" y="116" text-anchor="middle" font-size="32" font-weight="800" fill="${K}">駅</text></svg>`;
+const FRIEND=`<svg viewBox="0 0 220 200" aria-hidden="true"><g class="bob" stroke="${K}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 204q4-58 76-58t76 58z" fill="#8fd3ff"/><path d="M52 96q-6-74 58-74t58 74q2 34-16 40H68q-18-6-16-40z" fill="#7a4fd0"/><circle cx="110" cy="96" r="44" fill="#ffc9a3"/><path d="M66 88q30-4 46-28 12 24 42 26-4-40-44-40t-44 42z" fill="#7a4fd0"/><path d="M84 88q8-8 16-2M122 82q8-8 16 0" fill="none"/><circle cx="93" cy="99" r="5" fill="${K}" stroke="none"/><circle cx="130" cy="97" r="5" fill="${K}" stroke="none"/><path d="M94 114h34q-4 16-17 16t-17-16z" fill="#fff"/></g></svg>`;
+const bits=()=>`<div class="bits" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*41)%100}%;background:${["#d93f36","#fff","#7a4fd0","#2a2150"][i%4]};animation-delay:${(i%7)*.13}s"></i>`).join("")}</div>`;
+
+
+const DAYS=[
+ {n:1,learnt:"駅",rom:"Eki",enL:"Where is the station?",tail:"はどこですか",ro:" wa doko desu ka",key:/どこ/,q:"What are you always looking for?",en:x=>`Where ${x[2]==="charger"?"is":"are"} my ${x[2]}?`,
+  words:[["充電器","Jūdenki","charger",["充電器","じゅうでんき"]],["眼鏡","Megane","glasses",["眼鏡","メガネ","めがね"]],["鍵","Kagi","keys",["鍵","カギ","かぎ"]],["イヤホン","Iyahon","earphones",["イヤホン"]]]}];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=document.getElementById("m"),app=document.getElementById("app");
-let w,mine=[],raf;
-const show=(h,night)=>{cancelAnimationFrame(raf);app.className="app"+(night?" night":"");m.innerHTML=h;const t=m.querySelector("h1");t.tabIndex=-1;t.style.outline="none";t.focus({preventScroll:true});scrollTo(0,0)};
-const on=(s,f)=>{const e=m.querySelector(s);if(e)e.onclick=f};
-const clean=s=>s.replace(/[\s。、？?！!]/g,"");
-const line=x=>x[0]+"はどこですか",ro=x=>{const s=x[1]+" wa doko desu ka";return s[0].toUpperCase()+s.slice(1)},en=x=>"Where "+(x[2]==="keys"||x[2]==="glasses"||x[2]==="earphones"?"are":"is")+" my "+x[2]+"?";
-function listen(done,fail){const b=m.querySelector("#mic"),r=new SR();r.lang="ja-JP";let h="",err="";b.textContent="Listening. Tap to stop";b.onclick=()=>r.stop();
-  r.onresult=e=>{h=[...e.results].map(q=>q[0].transcript).join("")};r.onerror=e=>{err=e.error};
-  r.onend=()=>{h?done(clean(h),h):fail(err==="not-allowed"?"The microphone is blocked. Use the other button.":"I didn't catch that. Try again.")};
-  try{r.start()}catch(e){fail("The microphone didn't start. Try again.")}}
-function learn(){w=null;show(`<p class="mut">Today's lesson</p><h1>You learnt to ask this</h1><div class="say"><p class="jp" lang="ja">駅はどこですか</p><p class="mut">Eki wa doko desu ka</p><p style="margin:0">Where is the station?</p></div><p>Useful, if you're ever looking for a station.</p><div class="push"><button class="go" id="a">Last question</button></div>`);on("#a",pick)}
-function pick(){const left=W.filter(x=>!mine.includes(x));
-  show(`<p class="mut">Last question</p><h1>What are you really looking for?</h1><p class="jp" lang="ja" style="margin:18px 0"><span class="slot" id="s">&nbsp;</span>はどこですか</p><div class="words">${left.map(x=>`<button class="c" aria-pressed="false">${x[2]}</button>`).join("")}</div><div class="push"><button class="go" id="a" disabled>That's true</button></div>`);
-  m.querySelectorAll(".words button").forEach((b,k)=>b.onclick=()=>{w=left[k];m.querySelectorAll(".words button").forEach(q=>q.setAttribute("aria-pressed",q===b));m.querySelector("#s").textContent=w[0];m.querySelector("#a").disabled=false});
-  on("#a",sayIt)}
-function sayIt(){show(`<p class="mut">This one is yours</p><h1>Now say it</h1><div class="say"><p class="jp" lang="ja">${line(w)}</p><p class="mut" style="margin:0">${ro(w)}</p></div><p class="fb"></p><div class="push">${SR?'<button class="go" id="mic">Speak</button><button class="plain" id="b">Can\'t talk now, just save it</button>':'<button class="go" id="b">I said it</button>'}</div>`);
-  const next=()=>{mine.push(w);done()};on("#b",next);
-  if(SR){const f=m.querySelector(".fb"),b=m.querySelector("#mic"),arm=t=>{f.className="fb";f.textContent=t;b.textContent="Try again";b.onclick=go},go=()=>listen((h,raw)=>{if(w[3].some(k=>h.includes(k))){f.className="fb ok";f.textContent="That came through clearly.";setTimeout(next,900)}else arm(`I heard "${raw}".`)},arm);b.onclick=go}}
-const list=()=>`<ul class="mine">${mine.map(x=>`<li lang="ja">${line(x)}<small lang="en">${en(x)}</small></li>`).join("")}</ul>`;
-function done(){show(`<h1>Lesson done. You have ${mine.length} true ${mine.length===1?"sentence":"sentences"}.</h1><p class="mut">Read ${mine.length===1?"it":"them"} once more. You'll be asked when you don't expect it.</p>${list()}<div class="push"><button class="go" id="a">Jump to three days later</button></div>`);on("#a",asked)}
-function asked(){show(`<h1>Three days later</h1><div class="chat"><p>Wait, you have a 1,200 day streak?</p><p>Go on then. Say something!</p></div><div class="time" aria-hidden="true"><i id="t"></i></div><p class="fb" style="margin-top:14px">About ten seconds. No hints.</p><div class="push">${SR?'<button class="go" id="mic">Speak</button>':'<button class="go" id="own">I said something true</button><button class="c" id="st">I asked where the station is</button>'}<button class="plain" id="fz">I froze</button></div>`,true);
-  const t0=performance.now(),bar=m.querySelector("#t"),f=m.querySelector(".fb");const tick=n=>{const p=Math.max(0,1-(n-t0)/1e4);bar.style.width=p*100+"%";if(p>0)raf=requestAnimationFrame(tick);else if(f.textContent.startsWith("About"))f.textContent="They're still waiting. Take your time."};raf=requestAnimationFrame(tick);
-  on("#own",()=>end("own"));on("#st",()=>end("station"));on("#fz",()=>end("froze"));
-  if(SR){const b=m.querySelector("#mic"),arm=t=>{f.textContent=t;b.textContent="Try again";b.onclick=go;
-     if(!m.querySelector("#own")){b.insertAdjacentHTML("afterend",'<button class="c" id="own">I said something true</button><button class="c" id="st">I asked where the station is</button>');on("#own",()=>end("own"));on("#st",()=>end("station"))}},go=()=>listen((h,raw)=>{const x=W.find(q=>q[3].some(k=>h.includes(k)));
-     if(/駅|えき/.test(h))end("station");else if(x)end(mine.includes(x)?"own":"new",x);else arm(`I heard "${raw}". If that was true, it counts. Try again, or move on.`)},arm);b.onclick=go}}
-function end(k,x){const T={own:["You said something true.","No station in sight. That one was yours."],new:["You made a new one on the spot.",`You didn't practise "${x?en(x):""}". You built it from a pattern you knew. That's the real goal.`],station:["Ah. The station.","Correct Japanese. You're just not going to a station."],froze:["It happens to everyone.","Here's what you had ready. It'll come up again soon."]}[k];
-  const more=mine.length<W.length;show(`<h1>${T[0]}</h1><p>${T[1]}</p>${list()}<div class="push">${k==="froze"||k==="station"?'<button class="go" id="a">Ask me again</button>':""}${more?`<button class="${k==="froze"||k==="station"?"c":"go"}" id="b">Next day, new sentence</button>`:""}<button class="plain" id="c">Start over</button></div>`);
-  on("#a",asked);on("#b",pick);on("#c",()=>{mine=[];learn()})}
-learn();
+let mine=[],raf;
+const show=(t,c)=>{cancelAnimationFrame(raf);app.className="app "+(c||"");m.innerHTML=t;const x=m.querySelector("h1");x.tabIndex=-1;x.focus({preventScroll:true});scrollTo(0,0)};
+const on=(s,f)=>{const e=m.querySelector(s);if(e)e.onclick=f},clean=s=>s.replace(/[\s。、？?！!]/g,"");
+const week=k=>`<ol class="week" aria-label="Where you are">${["Today","3 days later"].map((d,i)=>`<li class="${i<k?"past":i===k?"now":""}"${i===k?' aria-current="step"':""}>${d}</li>`).join("")}</ol>`;
+const words=(d,a,flip)=>`<div class="flaps${flip?" flip":""}" lang="ja">${[...a].map((c,i)=>`<span class="w" style="--n:${i}">${c}</span>`).join("")}${[...d.tail].map(c=>`<span>${c}</span>`).join("")}</div>`;
+function listen(done,fail){const b=m.querySelector("#mic"),r=new SR();r.lang="ja-JP";let t="",err="";b.textContent="Listening. Tap to stop";b.onclick=()=>r.stop();
+  r.onresult=e=>{t=[...e.results].map(q=>q[0].transcript).join("")};r.onerror=e=>{err=e.error};
+  r.onend=()=>{app.classList.remove("listening");if(!b.isConnected)return;t?done(clean(t),t):fail(err==="not-allowed"?"The microphone is blocked. Use the other button.":"I didn't catch that. Try again.")};
+  app.classList.add("listening");try{r.start()}catch(e){fail("The microphone didn't start. Try again.")}}
+// Day 1 opens with an ordinary question, to show this lives inside a normal lesson
+function start(){mine=[];show(`${week(0)}<p class="mut">Question 9 of 10</p><h1>What does this mean?</h1><div class="board">${words(DAYS[0],"駅")}<p>Eki wa doko desu ka</p></div><div class="opts"><button class="c">Is this the station?</button><button class="c" id="yes">Where is the station?</button><button class="c">I like the station</button></div><p class="fb" role="status"></p>`);
+  m.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const f=m.querySelector(".fb");if(b.id!=="yes"){b.classList.add("no");f.className="fb";f.textContent="Not quite. Try another.";return}
+    b.classList.add("yes");f.className="fb ok";f.textContent="Correct!";m.querySelectorAll(".opts button").forEach(x=>x.disabled=true);setTimeout(()=>last(0),900)})}
+function last(k){const d=DAYS[k];let w=null;
+  show(`${week(k)}<p class="mut">Last question</p><h1>${d.q}</h1><div class="board"><div id="s">${words(d,"？")}</div><p id="r">Pick one to finish the sentence</p></div><div class="words">${d.words.map(x=>`<button aria-pressed="false">${icon(x[2])}${x[2].replace("the ","")}</button>`).join("")}</div><p class="fb" role="status"></p><div class="push">${SR?'<button class="go" id="mic" disabled>Say it</button><button class="plain" id="b" disabled>Can\'t talk now</button>':'<button class="go" id="b" disabled>I said it</button>'}</div>`);
+  const f=m.querySelector(".fb"),next=()=>{mine.push({d,w});scene()},mic=m.querySelector("#mic");
+  m.querySelectorAll(".words button").forEach((b,i)=>b.onclick=()=>{if(app.classList.contains("listening"))return;w=d.words[i];m.querySelectorAll(".words button").forEach(q=>q.setAttribute("aria-pressed",q===b));m.querySelector("#s").innerHTML=words(d,w[0],true);m.querySelector("#r").innerHTML=`${w[1]}${d.ro}<br>${d.en(w)}`;f.textContent="";m.querySelectorAll(".push button").forEach(q=>q.disabled=false)});
+  on("#b",next);
+  if(SR){const arm=t=>{f.className="fb";f.textContent=t;mic.textContent="Try again";mic.onclick=go},go=()=>{const said=w;listen((t,raw)=>{if(said[3].some(v=>t.includes(v))){f.className="fb ok";f.textContent="That came through clearly!";m.querySelectorAll("button").forEach(q=>q.disabled=true);setTimeout(next,900)}else arm(`I heard "${raw}".`)},arm)};mic.onclick=go}}
+const list=()=>`<ul class="mine">${mine.map(x=>`<li lang="ja">${x.w[0]+x.d.tail}<small lang="en">${x.d.en(x.w)}</small></li>`).join("")}</ul>`;
+function scene(){show(`${week(1)}<div class="art">${FRIEND}</div><h1>You're at dinner with friends</h1><p>Someone finds out you've been learning Japanese for 1,200 days.</p><p>You know what they'll ask.</p><div class="push"><button class="go" id="a">I'm ready</button></div>`);on("#a",asked)}
+function asked(){const alt='<button class="c" id="own">I said my own sentence</button><button class="c" id="st">I said the station one</button>';
+  show(`<h1>Your friend is waiting</h1><div class="art">${FRIEND}</div><div class="chat"><p>1,200 days of Japanese?</p><p>Go on, say something!</p></div><div class="time" aria-hidden="true"><i id="t"></i></div><p class="fb" role="status">Answer in Japanese. Remember the sentence you made?</p><div class="push">${SR?'<button class="go" id="mic">Speak</button>':alt}<button class="plain" id="fz">I went blank</button></div>`);
+  const t0=performance.now(),bar=m.querySelector("#t"),f=m.querySelector(".fb");const tick=n=>{const p=Math.max(0,1-(n-t0)/1e4);bar.style.width=p*100+"%";if(p>0)raf=requestAnimationFrame(tick);else if(f.textContent.startsWith("Answer"))f.textContent="They're still waiting. Take your time."};raf=requestAnimationFrame(tick);
+  const wire=()=>{on("#own",()=>end("own"));on("#st",()=>end("book"))};wire();on("#fz",()=>end("froze"));
+  if(SR){const b=m.querySelector("#mic"),arm=t=>{f.textContent=t;b.textContent="Try again";b.onclick=go;if(!m.querySelector("#own")){b.insertAdjacentHTML("afterend",alt);wire()}},go=()=>listen((t,raw)=>{
+     const d=DAYS.find(q=>q.key.test(t)),x=d&&d.words.find(q=>q[3].some(v=>t.includes(v)));
+     if(x)end(mine.some(q=>q.w===x)?"own":"new",d.en(x));else if(/駅|えき/.test(t))end("book");else arm(`I heard "${raw}". Try again, or tell me what you said.`)},arm);b.onclick=go}}
+function end(k,s){const T={own:["You remembered your own sentence!","Your friend asked, and you said something from your own life, not a line from a textbook."],new:["You made a brand new sentence!",`You never practised "${s||""}". You put a new word into a sentence you already knew.`],book:["That's the textbook one.","It's correct Japanese, but it isn't about you. Here's the one you made yourself:"],froze:["You went blank. It happens.","Here's the one you made 3 days ago. Want to try again?"]}[k],win=k==="own"||k==="new";
+  show(`${win?bits():""}<div class="art">${k==="book"?STATION:plug(k==="froze"?"froze":k==="new"?"party":"smug",k==="froze"?"#a9d8ff":"#ff7a6b")}</div><h1>${T[0]}</h1><p>${T[1]}</p>${list()}<div class="push">${win?'<button class="go" id="c">Start again</button>':'<button class="go" id="a">Ask me again</button><button class="plain" id="c">Start again</button>'}</div>`,win?"win":"");
+  on("#a",asked);on("#c",start)}
+start();
 </script></body></html>

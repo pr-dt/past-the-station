@@ -2,7 +2,7 @@
 
 One true sentence a day, for when someone finds out about your streak and says "Go on, say something!"
 
-**Try it:** [GitHub Pages link]
+**Try it:** https://pr-dt.github.io/past-the-station/
 
 **Read the product spec:** [PRD.md](PRD.md)
 
@@ -10,7 +10,7 @@ One true sentence a day, for when someone finds out about your streak and says "
 
 ## The problem
 
-I have a [number]-day streak on Duolingo. When people find out, they ask me to say something in Japanese. I can say 駅はどこですか, "Where is the station?" I'm never looking for a station.
+I have a 1,227-day streak on Duolingo. When people find out, they ask me to say something in Japanese. I can say 駅はどこですか, "Where is the station?" I'm never looking for a station.
 
 I know plenty of sentences. None of them are about me, or about where I am.
 
@@ -62,7 +62,9 @@ This is the biggest open question. In the demo you only swap in words I've check
 
 ## Limits
 
-- One pattern and six words. A real version needs your own words, and a check that the sentence is right
+- One pattern and four words, with three days squeezed into a minute. A real version needs your own words, and a check that the sentence is right
 - Speech recognition works best in Chrome, which may send audio to its own speech service
 
-Built with Claude. [One line on what you decided and changed yourself.]
+## How I got here
+
+The problem is mine: it happens every time someone hears about my streak. I turned down several other ideas before this one, pushed for it to stay inside the normal lesson, and cut the demo from a full week to one lesson and one dinner because it was too long.
